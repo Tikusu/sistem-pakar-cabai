@@ -3,8 +3,25 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Penyakit extends Model
 {
-    //
+    // nama tabel tulis manual, karena Laravel akan menebak "penyakits"
+    protected $table = "penyakit";
+
+    protected $fillable = [
+        'kode',
+        'nama',
+        'penyebab',
+        'jenis',
+        'deskripsi',
+        'pengendalian',
+    ];
+
+    // Satu penyakit dapat disimpulkan oleh BANYAK aturan
+    public function konsultasi(): HasMany {
+        return $this->hasMany(Konsultasi::class);
+    }
+
 }
