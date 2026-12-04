@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('aturans', function (Blueprint $table) {
+        Schema::create('aturan', function (Blueprint $table) { // nama tabel sengaja dibuat bentuk tunggal untuk kemudahan membaca
             $table->id();
+            $table->string('kode', 5)->unique(); // contoh: R01
+            $table->foreignId('penyakit_id')->constrained('penyakit')->restrictOnDelete();
+            $table->string('keterangan')->nullable();
             $table->timestamps();
         });
     }
@@ -22,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('aturans');
+        Schema::dropIfExists('aturan');
     }
 };
