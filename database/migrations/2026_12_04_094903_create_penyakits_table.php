@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('penyakits', function (Blueprint $table) { // nama tabel sengaja dalam bentuk tunggal untuk kemudahan membaca
+        Schema::create('penyakit', function (Blueprint $table) { // nama tabel sengaja dalam bentuk tunggal untuk kemudahan membaca
             $table->id();
             $table->string('kode', 5)->unique(); // contoh: P01
             $table->string('nama'); // contoh: Bercak Daun Cercospora
