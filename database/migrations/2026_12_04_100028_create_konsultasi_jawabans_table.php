@@ -7,13 +7,16 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Tabel konsultasi_jawaban: jawaban Ya/Tidak petani untuk setiap gejala yang ditanyakan.
      */
     public function up(): void
     {
-        Schema::create('konsultasi_jawabans', function (Blueprint $table) {
+        Schema::create('konsultasi_jawaban', function (Blueprint $table) { // nama sengaja dibuat bentuk tunggal untuk kemudahan membaca
             $table->id();
-            $table->timestamps();
+            $table->foreignId('konsultasi_id')->constrained('konsultasi')->cascadeOnDelete();
+            $table->foreignId('gejala_id')->constrained('gejala')->cascadeOnDelete();
+            $table->boolean('jawaban'); // true = Ya, false = Tidak
+            $table->unsignedSmallInteger('urutan'); // pertanyaan ke-berapa
         });
     }
 
@@ -22,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('konsultasi_jawabans');
+        Schema::dropIfExists('konsultasi_jawaban');
     }
 };
