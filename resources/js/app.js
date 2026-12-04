@@ -1,4 +1,4 @@
-import './bootstrap';
+// import './bootstrap';
 import 'flyonui/flyonui';
 import Alpine from 'alpinejs';
 
