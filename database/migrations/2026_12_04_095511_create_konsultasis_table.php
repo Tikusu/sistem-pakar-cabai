@@ -11,8 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('konsultasis', function (Blueprint $table) {
+        Schema::create('konsultasi', function (Blueprint $table) { // nama tabel sengaja dibuat bentuk tunggal untuk kemudahan membaca
             $table->id();
+            $table->string('nama_petani')->nullable();
+            $table->string('lokasi')->nullable();
+            $table->foreignId('penyakit_id')->nullable()->constrained('penyakit')->nullOnDelete();
+            $table->foreignId('aturan_id')->nullable()->constrained('aturan')->nullOnDelete();
+            $table->enum('status', ['terdiagnosa', 'tidak_ditemukan']);
+            $table->unsignedInteger('jumlah_pertanyaan')->default(0);
             $table->timestamps();
         });
     }
@@ -22,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('konsultasis');
+        Schema::dropIfExists('konsultasi');
     }
 };
