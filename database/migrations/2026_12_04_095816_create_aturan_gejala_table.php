@@ -13,7 +13,9 @@ return new class extends Migration
     {
         Schema::create('aturan_gejala', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('aturan_id')->constrained('aturan')->cascadeOnDelete();
+            $table->foreignId('gejala_id')->constrained('gejala')->restrictOnDelete();
+            $table->unique(['aturan_id', 'gejala_id']); // gejala tidak boleh dobel dalam satu aturan
         });
     }
 
