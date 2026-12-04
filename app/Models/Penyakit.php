@@ -20,6 +20,11 @@ class Penyakit extends Model
     ];
 
     // Satu penyakit dapat disimpulkan oleh BANYAK aturan
+    public function aturan(): HasMany {
+        return $this->hasMany(Aturan::class);
+    }
+
+    // Riwayat konsultasi yang hasilnya adalah penyakit ini
     public function konsultasi(): HasMany {
         return $this->hasMany(Konsultasi::class);
     }
