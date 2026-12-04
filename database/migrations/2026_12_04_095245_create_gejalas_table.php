@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('gejalas', function (Blueprint $table) {
+        Schema::create('gejala', function (Blueprint $table) { // nama tabel sengaja dibuat bentuk tunggal untuk kemudahan membaca
             $table->id();
+            $table->string('kode', 5)->unique(); // contoh: G01
+            $table->string('nama'); // pernyataan gejala
+            $table->string('pertanyaan'); // kalimat tanya untuk petani
             $table->timestamps();
         });
     }
@@ -22,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('gejalas');
+        Schema::dropIfExists('gejala');
     }
 };
