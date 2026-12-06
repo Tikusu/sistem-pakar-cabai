@@ -3,63 +3,61 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Gejala;
 use Illuminate\Http\Request;
 
 class GejalaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $gejala = Gejala::withCount('aturan')->orderBy('kode')->get();
+
+        return view('admin.gejala.index', compact('gejala'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $kodeBaru = 'G' . str_pad((int) substr(Gejala::max('kode') ?? 'G00', 1) + 1, 2, '0', STR_PAD_LEFT);
+
+        return view('admin.gejala.create', compact('kodeBaru'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        Gejala::create($this->validasi($request));
+
+        return redirect()->route('admin.gejala.index')->with('success', 'Gejala berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Gejala $gejala)
     {
-        //
+        return view('admin.gejala.edit', compact('gejala'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Gejala $gejala)
     {
-        //
+        $gejala->update($this->validasi($request, $gejala->id));
+
+        return redirect()->route('admin.gejala.index')->with('success', 'Gejala berhasil diperbarui.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Gejala $gejala)
     {
-        //
+        if ($gejala->aturan()->exists()) {
+            return back()->with('error', "Gejala {$gejala->kode} masih dipakai pada aturan. Hapus dari aturan terlebih dahulu.");
+        }
+
+        $gejala->delete();
+
+        return redirect()->route('admin.gejala.index')->with('success', 'Gejala berhasil dihapus.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    private function validasi(Request $request, ?int $id = null): array
     {
-        //
+        return $request->validate([
+            'kode' => 'required|string|max:5|unique:gejala,kode,' . $id,
+            'nama' => 'required|string|max:255',
+            'pertanyaan' => 'required|string|max:255',
+        ]);
     }
 }
