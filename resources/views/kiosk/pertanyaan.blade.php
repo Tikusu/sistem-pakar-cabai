@@ -4,11 +4,14 @@
 @section('content')
     <div class="mx-auto max-w-4xl">
         {{-- Nomor pertanyaan --}}
-        <div class="mb-6 flex items-center justify-between">
-            <span class="badge badge-primary badge-xl">Pertanyaan ke-{{ $nomor }}</span>
-            <a href="{{ route('kiosk.ulang') }}" class="btn btn-text btn-lg text-base-content/60">
-                <x-icon name="x-mark" class="size-6" /> Batal
-            </a>
+        <div class="mb-6 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="badge badge-primary badge-xl">Pertanyaan ke-{{ $nomor }}</span>
+                <a href="{{ route('kiosk.ulang') }}" class="btn btn-text btn-lg text-base-content/60">
+                    <x-icon name="x-mark" class="size-6" /> Batal
+                </a>
+            </div>
+            <progress class="progress progress-primary h-3 w-full" value="{{ min($nomor, 13) }}" max="13" aria-label="Progres pertanyaan"></progress>
         </div>
 
         <div class="card shadow-2xl">
