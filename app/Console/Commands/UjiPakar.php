@@ -30,6 +30,10 @@ class UjiPakar extends Command
         ['Jelaga & serangga putih', 'P10', ['G23', 'G24']],
         ['Semua gejala dijawab TIDAK', null, []],
         ['Gejala tidak lengkap (hanya G01)', null, ['G01']],
+
+        // Tambahan
+        ['Mosaik kerdil (G08 & G09)', 'P03', ['G08', 'G09']],
+        ['Hanya gejala G19', null, ['G19']],
     ];
 
     public function handle(BackwardChaining $mesin): int
